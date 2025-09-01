@@ -221,7 +221,7 @@ def rgb_handles_to_mask(rgb_coded_handles):
   # rgb_coded_handles should be (w, h, c)
   # Handle encoded as : handle = R + G * 256 + B * 256 * 256
   rgb_coded_handles *= 255  # takes rgb range to 0 -> 255
-  rgb_coded_handles.astype(int)
-  return (rgb_coded_handles[:, :, 0] +
-          rgb_coded_handles[:, :, 1] * 256 +
-          rgb_coded_handles[:, :, 2] * 256 * 256)
+  rgb_coded_handles.astype(np.int32)
+  return (rgb_coded_handles[:, :, 0].astype(np.int32) +
+          rgb_coded_handles[:, :, 1].astype(np.int32) * 256 +
+          rgb_coded_handles[:, :, 2].astype(np.int32) * 256 * 256)
